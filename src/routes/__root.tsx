@@ -118,7 +118,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               className: 'font-bold',
             }}
           >
-            This Route Does Not Exist
+            Not Found
           </Link>{' '}
           <Link
             to="/about"
@@ -126,7 +126,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               className: 'font-bold',
             }}
           >
-            about
+            about</Link>{' '}
+          <Link
+            to="/joy-ui"
+            activeProps={{
+              className: 'font-bold',
+            }}
+          >
+            joy ui
           </Link>
         </div>
         <hr />

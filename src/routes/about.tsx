@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/about')({
-  component: Home,
+  component: About,
 })
 
-function Home() {
+function About() {
   return (
     <div className="p-2 gap-4 flex flex-col">
       <h3>Welcome about!</h3>

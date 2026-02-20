@@ -1,5 +1,7 @@
 @import 'tailwindcss' source('../');
 
+@import '@fontsource/inter';
+
 @layer base {
   *,
   ::after,
@@ -22,6 +24,7 @@
   html,
   body {
     @apply text-gray-900 bg-gray-50 dark:bg-gray-950 dark:text-gray-200;
+    font-family: "Inter", sans-serif;
   }
 
   .using-mouse * {

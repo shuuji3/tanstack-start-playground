@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UsersRouteImport } from './routes/users'
 import { Route as RedirectRouteImport } from './routes/redirect'
 import { Route as PostsRouteImport } from './routes/posts'
+import { Route as JoyUiRouteImport } from './routes/joy-ui'
 import { Route as DeferredRouteImport } from './routes/deferred'
 import { Route as CustomScriptDotjsRouteImport } from './routes/customScript[.]js'
 import { Route as AboutRouteImport } from './routes/about'
@@ -41,6 +42,11 @@ const RedirectRoute = RedirectRouteImport.update({
 const PostsRoute = PostsRouteImport.update({
   id: '/posts',
   path: '/posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoyUiRoute = JoyUiRouteImport.update({
+  id: '/joy-ui',
+  path: '/joy-ui',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeferredRoute = DeferredRouteImport.update({
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/customScript.js': typeof CustomScriptDotjsRoute
   '/deferred': typeof DeferredRoute
+  '/joy-ui': typeof JoyUiRoute
   '/posts': typeof PostsRouteWithChildren
   '/redirect': typeof RedirectRoute
   '/users': typeof UsersRouteWithChildren
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/customScript.js': typeof CustomScriptDotjsRoute
   '/deferred': typeof DeferredRoute
+  '/joy-ui': typeof JoyUiRoute
   '/redirect': typeof RedirectRoute
   '/api/users': typeof ApiUsersRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/customScript.js': typeof CustomScriptDotjsRoute
   '/deferred': typeof DeferredRoute
+  '/joy-ui': typeof JoyUiRoute
   '/posts': typeof PostsRouteWithChildren
   '/redirect': typeof RedirectRoute
   '/users': typeof UsersRouteWithChildren
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/customScript.js'
     | '/deferred'
+    | '/joy-ui'
     | '/posts'
     | '/redirect'
     | '/users'
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/customScript.js'
     | '/deferred'
+    | '/joy-ui'
     | '/redirect'
     | '/api/users'
     | '/posts/$postId'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/customScript.js'
     | '/deferred'
+    | '/joy-ui'
     | '/posts'
     | '/redirect'
     | '/users'
@@ -238,6 +250,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CustomScriptDotjsRoute: typeof CustomScriptDotjsRoute
   DeferredRoute: typeof DeferredRoute
+  JoyUiRoute: typeof JoyUiRoute
   PostsRoute: typeof PostsRouteWithChildren
   RedirectRoute: typeof RedirectRoute
   UsersRoute: typeof UsersRouteWithChildren
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/posts'
       fullPath: '/posts'
       preLoaderRoute: typeof PostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/joy-ui': {
+      id: '/joy-ui'
+      path: '/joy-ui'
+      fullPath: '/joy-ui'
+      preLoaderRoute: typeof JoyUiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deferred': {
@@ -448,6 +468,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CustomScriptDotjsRoute: CustomScriptDotjsRoute,
   DeferredRoute: DeferredRoute,
+  JoyUiRoute: JoyUiRoute,
   PostsRoute: PostsRouteWithChildren,
   RedirectRoute: RedirectRoute,
   UsersRoute: UsersRouteWithChildren,
