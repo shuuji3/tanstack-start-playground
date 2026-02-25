@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import * as React from 'react';
+import { useState } from 'react';
 import Box from '@mui/joy/Box';
 import Button from '@mui/joy/Button';
 import ListDivider from '@mui/joy/ListDivider';
@@ -13,9 +13,19 @@ export const Route = createFileRoute('/joy-ui')({
   component: JoyUi,
 })
 
+function JoyUi() {
+  return (
+    <div className="p-2 gap-4 flex flex-col">
+      <h3>Welcome joy UI!</h3>
+      <InputVariables />
+    </div>
+  )
+}
+
+
 function InputVariables() {
-  const [radius, setRadius] = React.useState(16);
-  const [childHeight, setChildHeight] = React.useState(28);
+  const [radius, setRadius] = useState(16);
+  const [childHeight, setChildHeight] = useState(28);
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <Input
@@ -54,13 +64,4 @@ function InputVariables() {
       </Box>
     </Box>
   );
-}
-
-function JoyUi() {
-  return (
-    <div className="p-2 gap-4 flex flex-col">
-      <h3>Welcome joy UI!</h3>
-      <InputVariables/>
-    </div>
-  )
 }
