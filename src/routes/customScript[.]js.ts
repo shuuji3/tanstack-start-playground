@@ -4,7 +4,7 @@ export const Route = createFileRoute('/customScript.js')({
   server: {
     handlers: {
       GET: () => {
-        return new Response('console.log("Hello from customScript.js!")', {
+        return new Response('console.log("Hello from customScript.js!!!"); alert("is there security mitigation?")', {
           headers: {
             'Content-Type': 'application/javascript',
           },
